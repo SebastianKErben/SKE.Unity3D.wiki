@@ -1,4 +1,4 @@
-The Singleton namespace contains two classes: SingletonBehaviour and SingletonEternal. Both are derived from Unity3D's [https://docs.unity3d.com/ScriptReference/MonoBehaviour.html](MonoBehaviour) and you can use them whenever you want to make sure only one instance of your object exists at a time; an usual example would be the audio manager of your game.
+The Singleton namespace contains two classes: SingletonBehaviour and SingletonEternal. Both are derived from Unity3D's MonoBehaviour and you can use them whenever you want to make sure only one instance of your object exists at a time; an usual example would be the audio manager of your game.
 
 They only differ in how they behave on scene switching: SingletonBehaviour instances will be destroyed on scene switches while SingletonEternal instances will survive scene switches.
 
