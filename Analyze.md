@@ -1,6 +1,6 @@
 The Analyze namespace currently contains one class: the Logging class.
 
-The Logging class is derived from SingletonEternal<T> and thus - once created - won't be destroyed by scene switches.
+The Logging class is derived from [SingletonEternal](https://github.com/SebastianKErben/SKE.Unity3D/wiki/Singleton) and thus - once created - won't be destroyed by scene switches.
 You can always access Logging by calling
 
 `Logging.Instance`
