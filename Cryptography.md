@@ -40,7 +40,7 @@ Get the current score with the property
 
 `HighscoreTracker.Instance.ScoreTotal`
 
-The second class in the Utils namespace is SecureStore, which is also derived from [SingletonEternal](https://github.com/SebastianKErben/SKE.Unity3D/wiki/Singleton). This singleton aims to provide an encrypted store for important integer values.
+The second class in the Utils namespace is _SecureStore_, which is also derived from [SingletonEternal](https://github.com/SebastianKErben/SKE.Unity3D/wiki/Singleton). This singleton aims to provide an encrypted store for important integer values.
 
 To add a value to the store, simply call
 
