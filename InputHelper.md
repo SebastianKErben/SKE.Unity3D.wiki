@@ -50,11 +50,11 @@ _Swiping_ is a singleton that provides an easy way to check for swipe movements.
 
 Also similar to Locating, you want to call
 
-`Swiping.CheckInput`
+`Swiping.Instance.CheckInput`
 
 to execute the swiping checks. However, CheckInput can take two optional parameters this time
 
-`Swiping.CheckInput(int index, bool mouse)`
+`Swiping.Instance.CheckInput(int index, bool mouse)`
 
 index defaults to 0 and can be set to a number between 0 and 9 to check for different touch events, since most displays nowadays support multitouch.
 
@@ -72,3 +72,26 @@ You can also set a threshold value so a swipe will need to have a certain length
 
 `Swiping.Instance.SwipeThreshold`
 
+The third singleton InputHelper is _Touching_. This is used to check for touches of 3D or 2D object with colliders in Unity3D's 3D space. Again, there is an event you can subscribe to
+
+`Touching.ObjectTouched`
+
+and the method
+
+`Touching.Instance.CheckInput(int index, bool mouse);`
+
+And just like with Swiping, Touching uses Camera raycasts so you want to set
+
+`Touching.Instance.RaycastCamera`
+
+You can also set the depth threshold of the raycast which by default is set to infinity but you may want to work with something more conservative for example if your scene depth is limited to 42:
+
+`Touching.Instance.DepthThreshold = 42f;`
+
+When the ObjectTouched event is fired, you can get the info about what has been touched from
+
+`Touching.Instance.LatestTouch`
+
+which will return a Unity3D [RaycastHit](https://docs.unity3d.com/ScriptReference/RaycastHit.html) structure.
+
+You can find examples in Examples/InputHelper and Unit tests for the underlying swipe operator in Editor/Tests/InputHelper.
