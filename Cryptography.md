@@ -1,7 +1,9 @@
 The Cryptography namespace contains the static class _Crypto_, which provides methods for encrypting data via [Rijndael](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard). You can encrypt data by using one of the following methods:
 
 `Crypto.Encrypt(byte[] rawData)`
+
 `Crypto.Encrypt(int rawData)`
+
 `Crypto.Encrypt(string rawData)`
 
 Each of those methods will return a byte array containing the encrypted data. Additionally, a second string parameter can be used for setting a custom salt phrase like
@@ -11,7 +13,9 @@ Each of those methods will return a byte array containing the encrypted data. Ad
 The class also provides methods to decrypt data:
 
 `Crypto.Decrypt(byte[] encryptedData)`
+
 `Crypto.DecryptInt32(byte[] encryptedData)`
+
 `Crypto.DecryptUTF8String(byte[] encryptedData)`
 
 Those methods can also take a second string parameter for using the custom salt if one has been used when encrypting
