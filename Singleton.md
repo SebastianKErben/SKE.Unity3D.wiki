@@ -4,24 +4,24 @@ They only differ in how they behave on scene switching: SingletonBehaviour insta
 
 To use them, just exchange 
 
-`public class MyGoScript : MonoBehaviour {`
+    public class MyGoScript : MonoBehaviour {
 
 with 
 
-`public class MyGoScript : SingletonBehaviour<MyGoScript> { `
+    public class MyGoScript : SingletonBehaviour<MyGoScript> { 
 
 or 
 
-`public class MyGoScript : SingletonEternal<MyGoScript> { `
+    public class MyGoScript : SingletonEternal<MyGoScript> { 
 
 
 Both Singletons can be accessed from other classes by 
 
-`MyGoScript.Instance `
+    MyGoScript.Instance 
 
 and they provide one method to override:
 
-`public override void SingletonAwake()`
+    public override void SingletonAwake()
 
 which will be called only once if the instance of your Singleton object is the "correct" one.
 Take a look at Examples/Singleton to learn more about how to use the Singleton classes.
