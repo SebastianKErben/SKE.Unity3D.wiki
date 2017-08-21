@@ -11,7 +11,7 @@ A simple example would be
 
 The next thing you will need is a class implementing the ISaveDataAccess interface. This will be used to provide Loading and Saving functionality for the SaveSystem. An implementation for file access can be found in the sub namespace Utils but for other means like cloud saving on different platforms the developer will have to write a dedicated class.
 
-SaveSystem is a class derived from SingletonEternal and needs to be set up at the start of the game. The first thing to do is to set the SaveSystem's DataAccess. This needs to be an implementation of ISaveDataAccess; using the file access implementation from the Utils sub namespace the example would look like this:
+_SaveSystem_ is a class derived from [SingletonEternal](https://github.com/SebastianKErben/SKE.Unity3D/wiki/Singleton) and needs to be set up at the start of the game. The first thing to do is to set the SaveSystem's DataAccess. This needs to be an implementation of ISaveDataAccess; using the file access implementation from the Utils sub namespace the example would look like this:
 
     SaveSystem.Instance.DataAccess = new Utils.SaveFile();
 
