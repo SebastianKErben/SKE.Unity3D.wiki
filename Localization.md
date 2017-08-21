@@ -8,22 +8,22 @@ Every Translation is marked as a certain entry from the Unity3D enum [SystemLang
 
 Once your translation dictionary exists in a Resource folder, you can start to use the Translator singleton. The default dictionary the Translator attempts to load is "Dictionary" but as written before, you can freely chose the name of your translation dictionary. If you use something different, you need to tell the Translator via
 
-`Translator.Instance.CurrentDictionary `
+    Translator.Instance.CurrentDictionary 
 
 which takes a string representing the name of the translation dictionary asset. You can also set the current language of the Translator with
 
-`Translator.Instance.CurrentLanguage`
+    Translator.Instance.CurrentLanguage
 
 which takes a value from the Unity3D [SystemLanguage](https://docs.unity3d.com/ScriptReference/SystemLanguage.html) enum. Whenever you set a new language, the event
 
-`Translator.LanguageChanged `
+    Translator.LanguageChanged 
 
 is fired which you can subscribe to. This is useful for example for updating your interface at once as soon as the language is changed. To get text content from the translation dictionary, just call
 
-`Translator.Instance.GetTranslation(string id)`
+    Translator.Instance.GetTranslation(string id)
 
 which will return a string containing the translation entry for the given id. If you want to get an entry for a different language without changing the current language of the Translator, you can call
 
-`Translator.Instance.GetTranslation(string id, SystemLanguage language)`
+    Translator.Instance.GetTranslation(string id, SystemLanguage language)
 
 This can be useful for debugging purposes. You can find an example in Examples/Localization and unit tests in Editor/Tests/Localization
