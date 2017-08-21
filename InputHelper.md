@@ -2,9 +2,9 @@ The InputHelper namespace contains three classes derived from SingletonEternal.
 
 _Locating_ aims to provide easy access to location based tracking. You first want to create a method that takes no parameters and returns no values like
 
-`void PrintOnLocation () {`
-  `Debug.Log("Wow, we just used location services!");`
-`}`
+    void PrintOnLocation () {
+        Debug.Log("Wow, we just used location services!");
+    }
 
 You then want to subscribe to the
 
