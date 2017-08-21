@@ -8,7 +8,8 @@ The Cryptography namespace contains the static class _Crypto_, which provides me
 
 Each of those methods will return a byte array containing the encrypted data. Additionally, a second string parameter can be used for setting a custom salt phrase like
 
-    var myEncryptedData = Crypto.Encrypt("Let's encrypt this secret message", "with a special salt");
+    var myEncryptedData = 
+        Crypto.Encrypt("Let's encrypt this secret message", "with a special salt");
 
 The class also provides methods to decrypt data:
 
