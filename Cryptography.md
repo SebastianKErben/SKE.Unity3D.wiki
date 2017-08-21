@@ -1,30 +1,30 @@
 The Cryptography namespace contains the static class _Crypto_, which provides methods for encrypting data via [Rijndael](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard). You can encrypt data by using one of the following methods:
 
-`Crypto.Encrypt(byte[] rawData)`
+    Crypto.Encrypt(byte[] rawData)
 
-`Crypto.Encrypt(int rawData)`
+    Crypto.Encrypt(int rawData)
 
-`Crypto.Encrypt(string rawData)`
+    Crypto.Encrypt(string rawData)
 
 Each of those methods will return a byte array containing the encrypted data. Additionally, a second string parameter can be used for setting a custom salt phrase like
 
-`var myEncryptedData = Crypto.Encrypt("Let's encrypt this secret message", "with a special salt");`
+    var myEncryptedData = Crypto.Encrypt("Let's encrypt this secret message", "with a special salt");
 
 The class also provides methods to decrypt data:
 
-`Crypto.Decrypt(byte[] encryptedData)`
+    Crypto.Decrypt(byte[] encryptedData)
 
-`Crypto.DecryptInt32(byte[] encryptedData)`
+    Crypto.DecryptInt32(byte[] encryptedData)
 
-`Crypto.DecryptUTF8String(byte[] encryptedData)`
+    Crypto.DecryptUTF8String(byte[] encryptedData)
 
 Those methods can also take a second string parameter for using the custom salt if one has been used when encrypting
 
-`var decryptedData = Crypto.DecryptUTF8String(myEncryptedData, "with a special salt");`
+    var decryptedData = Crypto.DecryptUTF8String(myEncryptedData, "with a special salt");
 
 Furthermore, Crypto contains a property 
 
-`Crypto.RandomHash`
+    Crypto.RandomHash
 
 to will return a different integer value each time it is called.
 
@@ -34,27 +34,27 @@ _HighscoreTracker_ is derived from [SingletonEternal](https://github.com/Sebasti
 
 To add a value to the highscore, just call
 
-`HighscoreTracker.Instance.Add(int score)`
+    HighscoreTracker.Instance.Add(int score)
 
 Get the current score with the property
 
-`HighscoreTracker.Instance.ScoreTotal`
+    HighscoreTracker.Instance.ScoreTotal
 
 The second class in the Utils namespace is _SecureStore_, which is also derived from [SingletonEternal](https://github.com/SebastianKErben/SKE.Unity3D/wiki/Singleton). This singleton aims to provide an encrypted store for important integer values.
 
 To add a value to the store, simply call
 
-`SecureStore.Instance.Store(string name, int value)`
+    SecureStore.Instance.Store(string name, int value)
 
 which will return you an integer key. This key is important for getting the value back or adding to it so you need to store it in a variable.
 
 To get a value from the store, call
 
-`SecureStore.Instance.Get(string name, int key)`
+    SecureStore.Instance.Get(string name, int key)
 
 This will return the value from the store and at the same time delete the value from it. Since you may want to add to the value, the class also provides
 
-`SecureStore.Instance.Add(string name, int key, int value)`
+    SecureStore.Instance.Add(string name, int key, int value)
 
 where value is the number you want to add to the already existing value.
 
