@@ -22,3 +22,5 @@ Logs will be created in the [application's persistent data path](https://docs.un
 to _true_ or _false_ to make the logger print your log messages in the debug console. You can also force this for single log entries by calling the Log method with an optional second parameter like 
 
 `Logging.Instance.Log("This should show up in the console no matter what.", true)`
+
+Take a look at Examples/Analyze or Editor/Tests/Analyze to learn more about how to use the class.
