@@ -38,3 +38,37 @@ which will return a Unity3D [LocationInfo](https://docs.unity3d.com/ScriptRefere
 
 which will return a Unity3D [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) with x -> latitude, y -> longitude, z -> altitude.
 
+_Swiping_ is a singleton that provides an easy way to check for swipe movements. Similar to the Locating class, events are used to execute methods on swiping. The events are
+
+`Swiping.SwipingDown`
+
+`Swiping.SwipingLeft`
+
+`Swiping.SwipingRight`
+
+`Swiping.SwipingUp`
+
+Also similar to Locating, you want to call
+
+`Swiping.CheckInput`
+
+to execute the swiping checks. However, CheckInput can take two optional parameters this time
+
+`Swiping.CheckInput(int index, bool mouse)`
+
+index defaults to 0 and can be set to a number between 0 and 9 to check for different touch events, since most displays nowadays support multitouch.
+
+**Keep in mind, that you shouldn't check for different indices in the same timeframe! Swiping is only for checking on one input at a time!**
+
+mouse can be set to true to check for swipes with mouse input. A mouse swipe is done by pressing a mouse button, holding it down, moving the mouse and then releasing the button. If you want to use mouse, you also need to specifiy which mouse button you want to check for; index is used for that and 0 will be the first mouse button which usually is the left one.
+
+Internally, Swiping uses Raycasts from Unity3D's [Camera](https://docs.unity3d.com/ScriptReference/Camera.html) to track the direction. It is recommended that you set it via
+
+`Swiping.Instance.RaycastCamera`
+
+otherwise, the singleton will attempt to use Camera.main which is not failsave if no Camera is flagged as main and adds an overhead everytime it gets called.
+
+You can also set a threshold value so a swipe will need to have a certain length to be registere as a swipe. You can do that by setting
+
+`Swiping.Instance.SwipeThreshold`
+
