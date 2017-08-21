@@ -24,3 +24,4 @@ and they provide one method to override:
 `public override void SingletonAwake()`
 
 which will be called only once if the instance of your Singleton object is the "correct" one.
+Take a look at Examples/Singleton to learn more about how to use the Singleton classes.
