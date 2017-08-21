@@ -11,7 +11,11 @@ Logging is as simple as calling
 
 but you should cache the reference to Logging.Instance like 
 
-`var myLogger = Logging.Instance;` and then use `myLogger.Log()` 
+`var myLogger = Logging.Instance;` 
+
+and then use 
+
+`myLogger.Log()` 
 
 to access the Log method.
 
