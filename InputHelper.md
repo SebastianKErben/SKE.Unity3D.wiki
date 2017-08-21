@@ -8,53 +8,53 @@ _Locating_ aims to provide easy access to location based tracking. You first wan
 
 You then want to subscribe to the
 
-`Locating.LocationFinished`
+    Locating.LocationFinished
 
 event so your method gets called every time a location request has been executed successfully. You can do that in the Start method of a [MonoBehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) class for example
 
-`Locating.LocationFinished += PrintOnLocation;`
+    Locating.LocationFinished += PrintOnLocation;
 
 **Remember to also deregister in the destructor of your class or in the OnDestroy method of a MonoBehaviour class!**
 
-`Locating.LocationFinished -= PrintOnLocation;`
+    Locating.LocationFinished -= PrintOnLocation;
 
 You can always check if location based services are working by calling 
 
-`Locating.Instance.LocationPossible`
+    Locating.Instance.LocationPossible
 
 Start the location process by calling 
 
-`Locating.Instance.CheckInput`
+    Locating.Instance.CheckInput
 
 for example in a MonoBehaviour's Update method. As soon as the location has been finished successfully, all methods subscribed to the LocationFinished even will be called.
 
 You can get the full location info by calling
 
-`Locating.Instance.LatestInfo`
+    Locating.Instance.LatestInfo
 
 which will return a Unity3D [LocationInfo](https://docs.unity3d.com/ScriptReference/LocationInfo.html) object. If you just care about latitude, longitude and altitude you can also use
 
-`Locating.Instance.LatestLocation`
+    Locating.Instance.LatestLocation
 
 which will return a Unity3D [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html) with x -> latitude, y -> longitude, z -> altitude.
 
 _Swiping_ is a singleton that provides an easy way to check for swipe movements. Similar to the Locating class, events are used to execute methods on swiping. The events are
 
-`Swiping.SwipingDown`
+    Swiping.SwipingDown
 
-`Swiping.SwipingLeft`
+    Swiping.SwipingLeft
 
-`Swiping.SwipingRight`
+    Swiping.SwipingRight
 
-`Swiping.SwipingUp`
+    Swiping.SwipingUp
 
 Also similar to Locating, you want to call
 
-`Swiping.Instance.CheckInput`
+    Swiping.Instance.CheckInput
 
 to execute the swiping checks. However, CheckInput can take two optional parameters this time
 
-`Swiping.Instance.CheckInput(int index, bool mouse)`
+    Swiping.Instance.CheckInput(int index, bool mouse)
 
 index defaults to 0 and can be set to a number between 0 and 9 to check for different touch events, since most displays nowadays support multitouch.
 
@@ -64,33 +64,33 @@ mouse can be set to true to check for swipes with mouse input. A mouse swipe is 
 
 Internally, Swiping uses Raycasts from Unity3D's [Camera](https://docs.unity3d.com/ScriptReference/Camera.html) to track the direction. It is recommended that you set it via
 
-`Swiping.Instance.RaycastCamera`
+    Swiping.Instance.RaycastCamera
 
 otherwise, the singleton will attempt to use Camera.main which is not failsave if no Camera is flagged as main and adds an overhead everytime it gets called.
 
 You can also set a threshold value so a swipe will need to have a certain length to be registere as a swipe. You can do that by setting
 
-`Swiping.Instance.SwipeThreshold`
+    Swiping.Instance.SwipeThreshold
 
 The third singleton InputHelper is _Touching_. This is used to check for touches of 3D or 2D object with colliders in Unity3D's 3D space. Again, there is an event you can subscribe to
 
-`Touching.ObjectTouched`
+    Touching.ObjectTouched
 
 and the method
 
-`Touching.Instance.CheckInput(int index, bool mouse);`
+    Touching.Instance.CheckInput(int index, bool mouse);
 
 And just like with Swiping, Touching uses Camera raycasts so you want to set
 
-`Touching.Instance.RaycastCamera`
+    Touching.Instance.RaycastCamera
 
 You can also set the depth threshold of the raycast which by default is set to infinity but you may want to work with something more conservative for example if your scene depth is limited to 42:
 
-`Touching.Instance.DepthThreshold = 42f;`
+    Touching.Instance.DepthThreshold = 42f;
 
 When the ObjectTouched event is fired, you can get the info about what has been touched from
 
-`Touching.Instance.LatestTouch`
+    Touching.Instance.LatestTouch
 
 which will return a Unity3D [RaycastHit](https://docs.unity3d.com/ScriptReference/RaycastHit.html) structure.
 
