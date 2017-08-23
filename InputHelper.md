@@ -62,9 +62,9 @@ index defaults to 0 and can be set to a number between 0 and 9 to check for diff
 
 mouse can be set to true to check for swipes with mouse input. A mouse swipe is done by pressing a mouse button, holding it down, moving the mouse and then releasing the button. If you want to use mouse, you also need to specifiy which mouse button you want to check for; index is used for that and 0 will be the first mouse button which usually is the left one.
 
-Internally, Swiping uses Raycasts from Unity3D's [Camera](https://docs.unity3d.com/ScriptReference/Camera.html) to track the direction. It is recommended that you set it via
+Internally, Swiping uses Unity3D's [Camera](https://docs.unity3d.com/ScriptReference/Camera.html) to track the direction. It is recommended that you set it via
 
-    Swiping.Instance.RaycastCamera
+    Swiping.Instance.CurrentCamera
 
 otherwise, the singleton will attempt to use Camera.main which is not failsave if no Camera is flagged as main and adds an overhead everytime it gets called.
 
@@ -80,7 +80,7 @@ and the method
 
     Touching.Instance.CheckInput(int index, bool mouse);
 
-And just like with Swiping, Touching uses Camera raycasts so you want to set
+Similar to Swiping, Touching uses Camera so you want to set
 
     Touching.Instance.RaycastCamera
 
@@ -93,5 +93,10 @@ When the ObjectTouched event is fired, you can get the info about what has been 
     Touching.Instance.LatestTouch
 
 which will return a Unity3D [RaycastHit](https://docs.unity3d.com/ScriptReference/RaycastHit.html) structure.
+Additionally, you can access the property
+
+    Touching.Instance.WorldCoordinates
+
+to get the last registered world coordinates after a touch. This is independent from a raycast hit and will always tell you, where in Unity3D's space a click has occured (this is in relation to the camera's near clipping plane).
 
 You can find examples in Examples/InputHelper and Unit tests for the underlying swipe operator in Editor/Tests/InputHelper.
